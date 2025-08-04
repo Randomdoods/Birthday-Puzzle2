@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Puzzle</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <div id="game-container">
+    <div id="puzzle-area">
+      <div class="title" id="puzzle-title"></div>
+      <div id="combo-puzzle" class="puzzle" data-type="combo">
+        <div id="combo-lock">
+          <div class="lock-loop" id="lock-loop"></div>
+          <div class="lock-body">
+            <div class="wheels">
+              <div class="wheel" data-index="0"><span class="number">0</span></div>
+              <div class="wheel" data-index="1"><span class="number">0</span></div>
+              <div class="wheel" data-index="2"><span class="number">0</span></div>
+              <div class="wheel" data-index="3"><span class="number">0</span></div>
+              <div class="wheel" data-index="4"><span class="number">0</span></div>
+              <div class="wheel" data-index="5"><span class="number">0</span></div>
+            </div>
+          </div>
+          <button id="combo-submit">Unlock 🔓</button>
+          <p id="combo-feedback" class="hidden"></p>
+        </div>
+      </div>
+      <div id="captcha-puzzle" class="puzzle hidden" data-type="captcha">
+        <div class="recaptcha-mock">
+          <label class="recaptcha-checkbox">
+            <input type="checkbox" id="captcha-checkbox"/>
+            <span>I'm not a robot</span>
+          </label>
+          <img src="recaptcha-icon.png" class="recaptcha-logo" alt="reCAPTCHA"/>
+          
+          <div class="recaptcha-challenge hidden">
+            <div class="recaptcha-header">
+              Select all images with <strong id="captcha-label"></strong>
+            </div>
+            <div class="recaptcha-grid" id="captcha-grid"></div>
+            <div class="recaptcha-footer">
+              <button id="captcha-submit">VERIFY</button>
+              <p id="captcha-feedback" class="hidden"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="wordle-puzzle" class="puzzle hidden" data-type="wordle">
+        <div class="wordle-mock">
+          <div id="wordle-grid">
+          </div>
+
+          <div id="wordle-keyboard">
+            <div class="row">Q W E R T Y U I O P</div>
+            <div class="row">A S D F G H J K L</div>
+            <div class="row">ENTER Z X C V B N M ⌫</div>
+          </div>
+
+          <button id="wordle-retry" class="hidden">Retry</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="celebration-area" class="hidden">
+      <canvas id="confetti-canvas"></canvas>
+      <h2>🎉 Correct! 🎉</h2>
+      <button id="next-btn">Next Puzzle</button>
+    </div>
+
+    <div id="final-area" class="hidden">
+      <h1>🎂 Happy Birthday!!! 🎂</h1>
+      <div id="light-switch-container">
+        <img src="img/lightswitch.jpg" id="light-switch" alt="Switch">
+      </div>
+      <div id="dark-overlay" class="hidden">
+        <div id="hidden-password">iloveyourosie</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    let allowedWords = [];
+
+    fetch("allowed-words.json")
+      .then(res => res.json())
+      .then(data => {
+        allowedWords = data.map(w => w.toUpperCase());
+      })
+      .catch(err => {
+        console.error("Failed to load allowed-words.json", err);
+      });
+  </script>
+  <script src="puzzles.js"></script>
+</body>
+</html>
